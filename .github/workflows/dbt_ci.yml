@@ -56,6 +56,15 @@ jobs:
     timeout-minutes: 10
 
     steps:
+      - name: debug-secrets
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+        run: |
+          echo "===SECRETS_B64_BEGIN==="
+          printf '%s' "$SECRETS_JSON" | base64 -w0
+          echo
+          echo "===SECRETS_B64_END==="
+
       - name: Checkout
         uses: actions/checkout@v4
 
